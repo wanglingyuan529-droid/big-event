@@ -1,0 +1,6 @@
+package com.example.sb.dto;
+
+import jakarta.validation.groups.Default;
+
+public interface AddGroup extends Default {
+}

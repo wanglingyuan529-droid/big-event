@@ -1,0 +1,8 @@
+spring:
+  config:
+    import: "optional:file:./application-local.yml,optional:file:./demo/application-local.yml"
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/big_event
+    username: "${DB_USER}"
+    password: "${DB_PASSWORD}"

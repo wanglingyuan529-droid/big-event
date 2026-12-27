@@ -1,62 +1,32 @@
 package com.example.demo.pojo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import lombok.Data;
+import lombok.ToString;
+
+import java.time.LocalDateTime;
+
+@Data
 public class User {
-    private Integer id;
-    private String name;
-    private Short age;
-    private Short gender;
-    private String phone;
+    @NotNull
+    private Integer id; // 主键ID
+    private String username; // 用户名
+    @JsonIgnore // 让springmvc把当前对象转换成json字符串的时候,忽略password,最终的json字符串中就没有password这个属性了
+    @ToString.Exclude
+    private String password; // 密码
 
-    public User() {
+    @NotEmpty
+    @Pattern(regexp = "^\\S{1,10}$")
+    private String nickname; // 昵称
 
-    }
-
-    public User(Integer id, String name, Short age, Short gender, String phone) {
-        this.id = id;
-        this.name = name;
-        this.age = age;
-        this.gender = gender;
-        this.phone = phone;
-    }
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Short getAge() {
-        return age;
-    }
-
-    public void setAge(Short age) {
-        this.age = age;
-    }
-
-    public Short getGender() {
-        return gender;
-    }
-
-    public void setGender(Short gender) {
-        this.gender = gender;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
+    @NotEmpty
+    @Email
+    private String email; // 邮箱
+    private String userPic; // 用户头像地址
+    private LocalDateTime createTime; // 创建时间
+    private LocalDateTime updateTime; // 更新时间
 }
